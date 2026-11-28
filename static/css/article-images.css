@@ -1,0 +1,53 @@
+/* 文章正文图片：限制最大高度，等比缩放居中 */
+.article-page .main-article .article-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 1.6rem auto;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+.article-page .main-article .article-content figure { max-width: 100%; }
+@media (max-width: 767px) {
+  .article-page .main-article .article-content img { max-height: 58vh; margin: 1.2rem auto; }
+}
+
+/* 灯箱 */
+#hi-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  padding: 2vh 2vw;
+  cursor: zoom-out;
+}
+#hi-lightbox.open { display: flex; }
+#hi-lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+#hi-lightbox .hi-lb-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.14);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#hi-lightbox .hi-lb-close:hover { background: rgba(255, 255, 255, 0.24); }
