@@ -21,18 +21,21 @@ body { line-height: 1.65; }
 .hi-card__badge { font-size: 11.5px; }
 .pagination .page-link { font-size: 14px; }
 
-/* 评论模块（原值最小到 7.8px，无法阅读） */
-.cm-title { font-size: 18px; }
-.cm-count, .cm-empty { font-size: 14px; }
-.cm-name, .cm-body, .cm-textarea { font-size: 15px; }
-.cm-time { font-size: 12px; }
-.cm-linkbtn { font-size: 13px; }
-.cm-reply-hint { font-size: 13px; }
-.cm-submit { font-size: 15px; }
+/* 评论模块（原值最小 7.8px，无法阅读）——选择器与主题同层级以覆盖 */
+.cm .cm-title { font-size: 18px; }
+.cm .cm-count,
+.cm .cm-empty { font-size: 14px; }
+.cm .cm-name,
+.cm .cm-body,
+.cm .cm-textarea { font-size: 15px; }
+.cm .cm-time,
+.cm .cm-reply-hint { font-size: 12px; }
+.cm .cm-linkbtn { font-size: 13px; }
+.cm .cm-submit { font-size: 15px; }
 
 /* 上一篇 / 下一篇 */
-.pn-label { font-size: 12px; }
-.pn-title { font-size: 15px; }
+.pn-stack .pn-label { font-size: 12px; }
+.pn-stack .pn-title { font-size: 15px; }
 
 /* 3. 正文阅读：字号与行距 */
 .article-content { font-size: 17px; line-height: 1.85; }
@@ -41,7 +44,7 @@ body { line-height: 1.65; }
   .article-content { font-size: 16.5px; line-height: 1.8; }
 }
 
-/* 4. 键盘焦点必须可见（原来 outline: none） */
+/* 4. 键盘焦点必须可见（主题默认 outline:none） */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -49,8 +52,8 @@ textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent-color, #2f6fa5);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent-color, #2f6fa5) !important;
+  outline-offset: 2px !important;
   border-radius: 4px;
 }
 
@@ -70,7 +73,7 @@ summary:focus-visible,
   }
   .hi-btn { min-height: 44px; }
   .hi-tag, .hi-card__tag { min-height: 30px; display: inline-flex; align-items: center; }
-  .cm-submit, .cm-linkbtn { min-height: 40px; padding: 8px 16px; }
+  .cm .cm-submit, .cm .cm-linkbtn { min-height: 40px; padding: 8px 16px; }
 }
 
 /* 6. 尊重「减少动态效果」 */
