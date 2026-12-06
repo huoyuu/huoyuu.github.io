@@ -1,0 +1,86 @@
+/* ===== Apple HIG 修正层：排版 / 焦点 / 触控 / 动效 ===== */
+
+/* 1. 基础行高（Stack 默认 1.15 过紧） */
+body { line-height: 1.65; }
+
+/* 2. 字号修正：Stack 根字号 62.5%（1rem=10px），原 rem 值普遍偏小 */
+.hi-hero__eyebrow { font-size: 12px; letter-spacing: 0.18em; }
+.hi-stat { font-size: 13px; }
+.hi-btn { font-size: 15px; }
+.hi-sec__more { font-size: 14px; }
+.hi-card__meta { font-size: 13px; }
+.hi-card__tag { font-size: 12px; padding: 2px 8px; }
+.hi-card__desc { font-size: 14.5px; line-height: 1.65; }
+.hi-row__date { font-size: 12.5px; }
+.hi-tag { font-size: 13px; }
+.hi-pagehead__eyebrow { font-size: 12px; }
+.hi-sec__count { font-size: 13px; }
+.hi-row__meta { font-size: 13px; }
+.hi-empty__desc { font-size: 15px; }
+.inline-meta { font-size: 13px; }
+.hi-card__badge { font-size: 11.5px; }
+.pagination .page-link { font-size: 14px; }
+
+/* 评论模块（原值最小到 7.8px，无法阅读） */
+.cm-title { font-size: 18px; }
+.cm-count, .cm-empty { font-size: 14px; }
+.cm-name, .cm-body, .cm-textarea { font-size: 15px; }
+.cm-time { font-size: 12px; }
+.cm-linkbtn { font-size: 13px; }
+.cm-reply-hint { font-size: 13px; }
+.cm-submit { font-size: 15px; }
+
+/* 上一篇 / 下一篇 */
+.pn-label { font-size: 12px; }
+.pn-title { font-size: 15px; }
+
+/* 3. 正文阅读：字号与行距 */
+.article-content { font-size: 17px; line-height: 1.85; }
+.article-content p { margin: 1.1em 0; }
+@media (max-width: 767px) {
+  .article-content { font-size: 16.5px; line-height: 1.8; }
+}
+
+/* 4. 键盘焦点必须可见（原来 outline: none） */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-color, #2f6fa5);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 5. 触控目标：移动端不小于 44px */
+@media (max-width: 767px) {
+  #main-menu a,
+  .menu a,
+  .nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .pagination .page-link {
+    min-width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+  .hi-btn { min-height: 44px; }
+  .hi-tag, .hi-card__tag { min-height: 30px; display: inline-flex; align-items: center; }
+  .cm-submit, .cm-linkbtn { min-height: 40px; padding: 8px 16px; }
+}
+
+/* 6. 尊重「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
