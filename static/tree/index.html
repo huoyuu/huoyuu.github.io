@@ -20,12 +20,41 @@
       }
       #hi-back:hover { background: rgba(255, 255, 255, .18); }
       #hi-back:focus-visible { outline: 2px solid #ffd700; outline-offset: 2px; }
+
+      #hi-loading {
+        position: fixed; inset: 0; z-index: 40;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; background: #05060a; color: #9fb4a8;
+        font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        transition: opacity .5s ease; pointer-events: none;
+      }
+      #hi-loading.done { opacity: 0; }
+      #hi-loading .tree {
+        font-size: 44px; animation: sway 2.4s ease-in-out infinite;
+      }
+      @keyframes sway { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+      @media (prefers-reduced-motion: reduce) { #hi-loading .tree { animation: none } }
     </style>
     <script type="module" crossorigin src="/tree/assets/index-CfK7C2Oh.js"></script>
     <link rel="stylesheet" crossorigin href="/tree/assets/index-Dtn62Xmo.css">
   </head>
   <body>
     <a id="hi-back" href="/">← 回博客</a>
+    <div id="hi-loading"><span class="tree">🎄</span><span>正在点亮圣诞树…</span></div>
     <div id="root"></div>
+    <script>
+      (function () {
+        var t0 = Date.now();
+        var timer = setInterval(function () {
+          var c = document.querySelector('canvas');
+          var ready = c && c.width > 0;
+          if (ready || Date.now() - t0 > 20000) {
+            clearInterval(timer);
+            var el = document.getElementById('hi-loading');
+            if (el) { el.classList.add('done'); setTimeout(function () { el.remove(); }, 600); }
+          }
+        }, 250);
+      })();
+    </script>
   </body>
 </html>
