@@ -53,10 +53,17 @@ theme = "stack"
     [menus.main.params]
       icon = "hash"
   [[menus.main]]
+    identifier = "moments"
+    name = "朋友圈"
+    url = "/moments/"
+    weight = 3
+    [menus.main.params]
+      icon = "messages"
+  [[menus.main]]
     identifier = "archives"
     name = "归档"
     url = "/archives/"
-    weight = 3
+    weight = 4
     [menus.main.params]
       icon = "archives"
   [[menus.main]]

@@ -4,16 +4,22 @@
     {{- if and (partial "hi/is-moments" .) (not (partial "hi/is-archived" .)) -}}{{- $moments = $moments | append . -}}{{- end -}}
 {{- end -}}
 {{- $moments = $moments.ByDate.Reverse -}}
+{{- $latest := "" -}}
+{{- with $moments -}}{{- $latest = (index . 0).Date.Format "2006-01-02" -}}{{- end -}}
 
 {{ partial "hi/pagehead" (dict
     "eyebrow" "MOMENTS"
     "title" "朋友圈"
-    "desc" (cond (gt (len $moments) 0) (printf "共 %d 条 · 随手记的碎片" (len $moments)) "还没有朋友圈内容")
+    "desc" (cond (gt (len $moments) 0) (printf "共 %d 篇朋友圈 · 最近更新 %s" (len $moments) $latest) "还没有朋友圈")
 ) }}
 
 <section class="hi-sec">
-    <div class="hi-moments">
-        {{- range $moments }}{{ partial "hi/moment-card" . }}{{ end }}
+    <div class="hi-sec__head">
+        <h2 class="hi-sec__title">全部朋友圈</h2>
+        <a class="hi-sec__more" href="{{ "/all/" | relLangURL }}">含归档的全部文章 →</a>
+    </div>
+    <div class="hi-grid">
+        {{- range $moments }}{{ partial "hi/post-card" (dict "page" . "from" "moments") }}{{ end }}
     </div>
 </section>
 

@@ -55,14 +55,14 @@
 </section>
 {{- end }}
 
-{{- with first 4 $moments }}
+{{- with first 3 $moments }}
 <section class="hi-sec">
     <div class="hi-sec__head">
         <h2 class="hi-sec__title">朋友圈</h2>
         <a class="hi-sec__more" href="{{ "/moments/" | relLangURL }}">全部 →</a>
     </div>
-    <div class="hi-moments">
-        {{- range . }}{{ partial "hi/moment-card" . }}{{ end }}
+    <div class="hi-grid">
+        {{- range . }}{{ partial "hi/post-card" (dict "page" . "from" "moments") }}{{ end }}
     </div>
 </section>
 {{- end }}
