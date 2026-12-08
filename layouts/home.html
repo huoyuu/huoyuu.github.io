@@ -1,15 +1,21 @@
 {{ define "main" }}
 {{- $posts := slice -}}
+{{- $moments := slice -}}
 {{- range where site.RegularPages "Section" "posts" -}}
-    {{- if not (partial "hi/is-archived" .) -}}{{- $posts = $posts | append . -}}{{- end -}}
+    {{- if not (partial "hi/is-archived" .) -}}
+        {{- if partial "hi/is-moments" . -}}{{- $moments = $moments | append . -}}{{- else -}}{{- $posts = $posts | append . -}}{{- end -}}
+    {{- end -}}
 {{- end -}}
 {{- $posts = $posts.ByDate.Reverse -}}
+{{- $moments = $moments.ByDate.Reverse -}}
 {{- $latest := "" -}}
 {{- with $posts -}}{{- $latest = index . 0 -}}{{- end -}}
 {{- $tagList := slice -}}
 {{- range $name, $term := site.Taxonomies.tags -}}
     {{- $visible := slice -}}
-    {{- range $term.Pages -}}{{- if not (partial "hi/is-archived" .) -}}{{- $visible = $visible | append . -}}{{- end -}}{{- end -}}
+    {{- range $term.Pages -}}
+        {{- if and (not (partial "hi/is-archived" .)) (not (partial "hi/is-moments" .)) -}}{{- $visible = $visible | append . -}}{{- end -}}
+    {{- end -}}
     {{- with $visible -}}
         {{- $tagList = $tagList | append (dict "name" $name "url" $term.Page.RelPermalink "count" (len .)) -}}
     {{- end -}}
@@ -30,17 +36,12 @@
 
     <div class="hi-actions">
         <a class="hi-btn hi-btn--primary" href="{{ "/posts/" | relLangURL }}">日记</a>
+        <a class="hi-btn" href="{{ "/moments/" | relLangURL }}">朋友圈</a>
         <a class="hi-btn" href="{{ "/archives/" | relLangURL }}">归档</a>
         <a class="hi-btn" href="{{ "/changelog/" | relLangURL }}">更新日志</a>
         <a class="hi-btn" href="https://message.huoyuu.top/" target="_blank" rel="noopener">留言板</a>
     </div>
 </section>
-
-<a class="hi-xmas" href="{{ "/tree/" | relLangURL }}">
-    <span class="hi-xmas__emoji" aria-hidden="true">🎄</span>
-    <span class="hi-xmas__text"><b>圣诞树</b><small>3D 粒子圣诞树 · 拖拽旋转看看</small></span>
-    <span class="hi-xmas__go" aria-hidden="true">进入 →</span>
-</a>
 
 {{- with first 3 $posts }}
 <section class="hi-sec">
@@ -50,6 +51,18 @@
     </div>
     <div class="hi-grid">
         {{- range . }}{{ partial "hi/post-card" (dict "page" . "from" "diary") }}{{ end }}
+    </div>
+</section>
+{{- end }}
+
+{{- with first 4 $moments }}
+<section class="hi-sec">
+    <div class="hi-sec__head">
+        <h2 class="hi-sec__title">朋友圈</h2>
+        <a class="hi-sec__more" href="{{ "/moments/" | relLangURL }}">全部 →</a>
+    </div>
+    <div class="hi-moments">
+        {{- range . }}{{ partial "hi/moment-card" . }}{{ end }}
     </div>
 </section>
 {{- end }}

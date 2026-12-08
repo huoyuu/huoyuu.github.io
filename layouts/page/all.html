@@ -1,12 +1,17 @@
 {{ define "main" }}
 {{- $all := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
 {{- $archivedCount := 0 -}}
-{{- range $all -}}{{- if partial "hi/is-archived" . -}}{{- $archivedCount = add $archivedCount 1 -}}{{- end -}}{{- end -}}
+{{- $momentsCount := 0 -}}
+{{- range $all -}}
+  {{- if partial "hi/is-archived" . -}}{{- $archivedCount = add $archivedCount 1 -}}
+  {{- else if partial "hi/is-moments" . -}}{{- $momentsCount = add $momentsCount 1 -}}{{- end -}}
+{{- end -}}
+{{- $diaryCount := sub (sub (len $all) $archivedCount) $momentsCount -}}
 
 {{ partial "hi/pagehead" (dict
     "eyebrow" "ALL"
     "title" "全部文章"
-    "desc" (printf "共 %d 篇（日记 %d · 归档 %d）" (len $all) (sub (len $all) $archivedCount) $archivedCount)
+    "desc" (printf "共 %d 篇（日记 %d · 朋友圈 %d · 归档 %d）" (len $all) $diaryCount $momentsCount $archivedCount)
 ) }}
 
 <section class="hi-sec">

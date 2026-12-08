@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $moments := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+    {{- if and (partial "hi/is-moments" .) (not (partial "hi/is-archived" .)) -}}{{- $moments = $moments | append . -}}{{- end -}}
+{{- end -}}
+{{- $moments = $moments.ByDate.Reverse -}}
+
+{{ partial "hi/pagehead" (dict
+    "eyebrow" "MOMENTS"
+    "title" "朋友圈"
+    "desc" (cond (gt (len $moments) 0) (printf "共 %d 条 · 随手记的碎片" (len $moments)) "还没有朋友圈内容")
+) }}
+
+<section class="hi-sec">
+    <div class="hi-moments">
+        {{- range $moments }}{{ partial "hi/moment-card" . }}{{ end }}
+    </div>
+</section>
+
+{{ partialCached "footer/footer" . }}
+{{ end }}

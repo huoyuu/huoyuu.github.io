@@ -1,5 +1,7 @@
 {{ define "main" }}
-{{- $pages := partial "helper/pages.html" . -}}
+{{- $all := partial "helper/pages.html" . -}}
+{{- $pages := slice -}}
+{{- range $all -}}{{- if not (partial "hi/is-moments" .) -}}{{- $pages = $pages | append . -}}{{- end -}}{{- end -}}
 {{- $paginator := .Paginate $pages -}}
 {{- $latest := "" -}}
 {{- with $pages -}}{{- $latest = (index . 0).Date.Format "2006-01-02" -}}{{- end -}}

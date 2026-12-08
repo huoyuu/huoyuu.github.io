@@ -1,0 +1,34 @@
+{{- /* 朋友圈卡片：头像 + 日期 + 文字 + 最多 3 张缩略图 */ -}}
+{{- $page := . -}}
+{{- $imgs := findRE `!\[[^\]]*\]\(([^)]+)\)` $page.RawContent -}}
+{{- $list := slice -}}
+{{- range first 3 $imgs -}}
+    {{- $url := replaceRE `!\[[^\]]*\]\(([^)]+)\)` "$1" . -}}
+    {{- if hasPrefix $url "/img/" -}}
+        {{- $base := strings.TrimSuffix (path.Ext $url) (path.Base $url) -}}
+        {{- if fileExists (printf "static/img/thumbs/600/%s.jpg" $base) -}}
+            {{- $url = printf "/img/thumbs/600/%s.jpg" $base -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $list = $list | append $url -}}
+{{- end -}}
+{{- $text := $page.Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+
+<article class="hi-moment">
+    <header class="hi-moment__head">
+        <img class="hi-moment__avatar" src="/img/avatar.jpg" width="40" height="40" alt="" loading="lazy">
+        <div class="hi-moment__meta">
+            <span class="hi-moment__name">{{ site.Title }}</span>
+            <time class="hi-moment__time" datetime="{{ $page.Date.Format "2006-01-02T15:04:05-07:00" }}">{{ $page.Date.Format "2006-01-02 15:04" }}</time>
+        </div>
+        <a class="hi-moment__link" href="{{ $page.RelPermalink }}" aria-label="查看这条朋友圈">→</a>
+    </header>
+    {{- with $text }}
+    <p class="hi-moment__text">{{ . }}</p>
+    {{- end }}
+    {{- with $list }}
+    <div class="hi-moment__imgs">
+        {{- range . }}<img src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+    </div>
+    {{- end }}
+</article>
