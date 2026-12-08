@@ -1,20 +1,26 @@
 {{- $pages := .Pages -}}
+{{- $keep := slice -}}
 
-{{- /* 过滤掉「归档」的文章：archived=true 或标签里带「归档」 */ -}}
-{{- $notArchived := slice -}}
-{{- range $pages -}}{{- if not (partial "hi/is-archived" .) -}}{{- $notArchived = $notArchived | append . -}}{{- end -}}{{- end -}}
+{{- /* 过滤掉「归档」与「朋友圈」：这两类不进日记列表 */ -}}
+{{- range $pages -}}
+    {{- if and (not (partial "hi/is-archived" .)) (not (partial "hi/is-moments" .)) -}}{{- $keep = $keep | append . -}}{{- end -}}
+{{- end -}}
 
 {{- if .IsHome -}}
     {{- $pages = where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
-    {{- $notArchived = slice -}}
-    {{- range $pages -}}{{- if not (partial "hi/is-archived" .) -}}{{- $notArchived = $notArchived | append . -}}{{- end -}}{{- end -}}
-    {{- $pages = $notArchived -}}
+    {{- $keep = slice -}}
+    {{- range $pages -}}
+        {{- if and (not (partial "hi/is-archived" .)) (not (partial "hi/is-moments" .)) -}}{{- $keep = $keep | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $pages = $keep -}}
 {{- else if or (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
     {{- $subsections := .Sections -}}
     {{- $pages = .Pages | complement $subsections -}}
-    {{- $notArchived = slice -}}
-    {{- range $pages -}}{{- if not (partial "hi/is-archived" .) -}}{{- $notArchived = $notArchived | append . -}}{{- end -}}{{- end -}}
-    {{- $pages = $notArchived -}}
+    {{- $keep = slice -}}
+    {{- range $pages -}}
+        {{- if and (not (partial "hi/is-archived" .)) (not (partial "hi/is-moments" .)) -}}{{- $keep = $keep | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $pages = $keep -}}
 
     {{- if eq (len $pages) 0 -}}
         {{- $pages = $subsections -}}
